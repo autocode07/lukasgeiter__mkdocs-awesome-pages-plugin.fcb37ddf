@@ -168,10 +168,8 @@ class AwesomeNavigation:
         return self._collapse(section, meta.collapse, collapse_recursive)
 
     def _get_item_path(self, item: NavigationItem) -> Optional[str]:
-        if isinstance(item, Section):
-            return dirname(self.meta.sections[item].path)
-        elif isinstance(item, Page):
-            return item.file.abs_src_path
+        """TODO: Implement this function"""
+        pass
 
     @staticmethod
     def _set_title(section: Section, meta: Meta):
