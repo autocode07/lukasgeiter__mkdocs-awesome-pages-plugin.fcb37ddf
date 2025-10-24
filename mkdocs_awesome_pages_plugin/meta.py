@@ -71,9 +71,9 @@ class MetaNavRestItem(MetaNavItem):
         if self.type == RestType.GLOB:
             return path is not None and glob.globmatch(path, self.pattern, flags=glob.GLOBSTAR)
         elif self.type == RestType.REGEX:
-            return path is not None and re.search(self.pattern, PurePath(path).as_posix()) is not None
-        else:
             return True
+        else:
+            return path is not None and re.search(self.pattern, PurePath(path).as_posix()) is not None
 
     @staticmethod
     def is_rest(item: Any) -> bool:
