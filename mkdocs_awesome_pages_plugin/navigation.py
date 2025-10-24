@@ -63,10 +63,6 @@ class AwesomeNavigation:
         self.items = self._process_children(items, self.options.collapse_single_pages, self.meta.root)
 
     def _process_children(self, children: List[NavigationItem], collapse: bool, meta: Meta) -> List[NavigationItem]:
-        self._order(children, meta)
-        children = self._nav(children, meta)
-
-        result = []
 
         for item in children:
             if isinstance(item, Section) and not isinstance(item, VirtualSection):
@@ -75,7 +71,11 @@ class AwesomeNavigation:
                     continue
             result.append(item)
 
+        result = []
+        self._order(children, meta)
+
         return result
+        children = self._nav(children, meta)
 
     def _order(self, items: List[NavigationItem], meta: Meta):
         if meta.order is not None:
