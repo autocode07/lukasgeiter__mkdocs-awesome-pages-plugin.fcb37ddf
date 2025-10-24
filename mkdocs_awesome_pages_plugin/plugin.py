@@ -43,22 +43,9 @@ class AwesomePagesPlugin(BasePlugin):
         self.rest_items = RestItemList()
         self.rest_blocks = {}
 
-    def on_nav(self, nav: MkDocsNavigation, config: Config, files: Files):
-        explicit_nav = nav if config["nav"] else None
-
-        if self.nav_config_with_rest:
-            # restore explicit config with rest placeholder and build nav
-            config["nav"] = self.nav_config_with_rest
-            explicit_nav = get_navigation(files, config)
-
-        explicit_sections = set(get_by_type(explicit_nav, Section)) if explicit_nav else set()
-
-        if self.nav_config_with_rest:
-            self.rest_blocks = self._generate_rest_blocks(nav.items, [page.file for page in explicit_nav.pages])
-            self._insert_rest(explicit_nav.items)
-            nav = explicit_nav
-
-        return AwesomeNavigation(nav.items, Options(**self.config), config["docs_dir"], explicit_sections).to_mkdocs()
+    def __init__(self, plugin_name: str):
+        """TODO: Implement this function"""
+        super().__init__(f"Plugin '{plugin_name}' should be placed after 'awesome-pages' in the plugin list to avoid navigation conflicts.")
 
     def on_config(self, config: Config):
         for name, plugin in config["plugins"].items():
