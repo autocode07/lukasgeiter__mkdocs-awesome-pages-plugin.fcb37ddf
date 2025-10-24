@@ -49,7 +49,7 @@ class RestType(Enum):
     ALL = "all"
 
 
-class MetaNavRestItem(MetaNavItem):
+class MetaNavRestItem():
 
     _REGEX = r"^\.{3}\s*(?:\|\s*(flat)\s*)?\s*(?:\|\s*(?:(regex|glob)=)?(.*))?"
 
