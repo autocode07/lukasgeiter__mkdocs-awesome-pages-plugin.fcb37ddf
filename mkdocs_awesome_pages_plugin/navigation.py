@@ -195,20 +195,6 @@ class AwesomeNavigation:
 
 
 class NavigationMeta:
-    def __init__(
-        self,
-        items: List[NavigationItem],
-        options: Options,
-        docs_dir: str,
-        explicit_sections: Set[Section],
-    ):
-        self.options = options
-        self.sections = {}
-        self.docs_dir = docs_dir
-        self.explicit_sections = explicit_sections
-
-        root_path = self._gather_metadata(items)
-        self.root = Meta.try_load_from(join_paths(root_path, self.options.filename))
 
     def _gather_metadata(self, items: List[NavigationItem]) -> Optional[str]:
         paths = []
@@ -226,6 +212,20 @@ class NavigationMeta:
                     self.sections[item] = Meta.try_load_from(join_paths(section_dir, self.options.filename))
 
         return self._common_dirname(paths)
+    def __init__(
+        self,
+        items: List[NavigationItem],
+        options: Options,
+        docs_dir: str,
+        explicit_sections: Set[Section],
+    ):
+        self.options = options
+        self.sections = {}
+        self.docs_dir = docs_dir
+        self.explicit_sections = explicit_sections
+
+        root_path = self._gather_metadata(items)
+        self.root = Meta.try_load_from(join_paths(root_path, self.options.filename))
 
     @staticmethod
     def _common_dirname(paths: List[Optional[str]]) -> Optional[str]:
