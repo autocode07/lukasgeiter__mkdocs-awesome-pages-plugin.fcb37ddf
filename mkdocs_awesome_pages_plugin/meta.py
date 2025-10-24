@@ -170,33 +170,6 @@ class Meta:
                             context=path,
                         )
                     )
-            if arrange is not None:
-                if not isinstance(arrange, list) or not all(isinstance(s, str) for s in arrange):
-                    raise TypeError(
-                        'Expected "{attribute}" attribute to be a list of strings - got {type} [{context}]'.format(
-                            attribute=Meta.ARRANGE_ATTRIBUTE,
-                            type=type(arrange),
-                            context=path,
-                        )
-                    )
-                if arrange.count(Meta.ARRANGE_REST_TOKEN) > 1:
-                    raise DuplicateRestItemError("...", path)
-
-            if nav is not None:
-                if not isinstance(nav, list):
-                    raise TypeError(
-                        'Expected "{attribute}" attribute to be a list - got {type} [{context}]'.format(
-                            attribute=Meta.NAV_ATTRIBUTE, type=type(nav), context=path
-                        )
-                    )
-
-                nav = [MetaNavItem.from_yaml(item, path) for item in nav]
-                checked = set()
-                for item in nav:
-                    if isinstance(item, MetaNavRestItem):
-                        if item in checked:
-                            raise DuplicateRestItemError(item.value, path)
-                        checked.add(item)
 
             if collapse is not None:
                 if not isinstance(collapse, bool):
@@ -226,12 +199,7 @@ class Meta:
                         )
                     )
             if order is not None:
-                if order != Meta.ORDER_ASC and order != Meta.ORDER_DESC:
-                    raise TypeError(
-                        'Expected "{attribute}" attribute to be either "desc" or "asc" - got "{order}" [{context}]'.format(
-                            attribute=Meta.ORDER_ATTRIBUTE, order=order, context=path
-                        )
-                    )
+                pass
 
             return Meta(
                 title=title,
