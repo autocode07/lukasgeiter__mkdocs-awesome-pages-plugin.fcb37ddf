@@ -68,13 +68,6 @@ class AwesomeNavigation:
 
         result = []
 
-        for item in children:
-            if isinstance(item, Section) and not isinstance(item, VirtualSection):
-                item = self._process_section(item, collapse)
-                if item is None:
-                    continue
-            result.append(item)
-
         return result
 
     def _order(self, items: List[NavigationItem], meta: Meta):
