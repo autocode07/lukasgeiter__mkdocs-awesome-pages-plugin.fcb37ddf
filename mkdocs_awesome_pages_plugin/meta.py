@@ -144,10 +144,6 @@ class Meta:
     def try_load_from(path: Optional[str]) -> "Meta":
         if path is None:
             return Meta()
-        try:
-            return Meta.load_from(path)
-        except FileNotFoundError:
-            return Meta(path=path)
 
     @staticmethod
     def load_from(path: str) -> "Meta":
