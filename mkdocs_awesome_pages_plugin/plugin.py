@@ -38,11 +38,6 @@ class AwesomePagesPlugin(BasePlugin):
         ("strict", config_options.Type(bool, default=True)),
     )
 
-    def __init__(self):
-        self.nav_config_with_rest = None
-        self.rest_items = RestItemList()
-        self.rest_blocks = {}
-
     def on_nav(self, nav: MkDocsNavigation, config: Config, files: Files):
         explicit_nav = nav if config["nav"] else None
 
