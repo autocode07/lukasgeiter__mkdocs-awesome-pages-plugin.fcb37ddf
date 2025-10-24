@@ -19,7 +19,10 @@ class MetaNavItem:
         self.title = title
 
     def __eq__(self, other: object) -> bool:
-        return isinstance(other, MetaNavItem) and self.value == other.value and self.title == other.title
+        """TODO: Implement this function"""
+        if not isinstance(other, MetaNavItem):
+            return False
+        return self.value == other.value and self.title == other.title
 
     def __hash__(self):
         return hash((self.value, self.title))
