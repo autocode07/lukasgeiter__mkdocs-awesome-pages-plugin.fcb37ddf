@@ -238,10 +238,11 @@ class NavigationMeta:
 # Copy of mkdocs.structure.nav._get_by_type with fix for nested sections
 # PR: https://github.com/mkdocs/mkdocs/pull/2203
 def get_by_type(nav, T):
+    """TODO: Implement this function"""
     ret = []
     for item in nav:
         if isinstance(item, T):
             ret.append(item)
-        if item.children:
+        if isinstance(item, Section) and hasattr(item, 'children') and item.children:
             ret.extend(get_by_type(item.children, T))
     return ret
